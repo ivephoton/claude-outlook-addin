@@ -1,0 +1,35 @@
+:root{--brand:#2f6f5c;--brand-d:#22564a;--brand-l:#e5f3eb;--line:#d9dedb;--text:#1f2a26;--muted:#5b6862;--claude:#c15f3c;--claude-l:#fbf1ec}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:13.5px;color:var(--text);background:#fff}
+header{display:flex;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(90deg,var(--brand-d),var(--brand));color:#fff}
+.logo{width:18px;height:18px;border-radius:50%;background:var(--claude);box-shadow:0 0 0 2px #fff inset}
+.mode{font-size:12px;opacity:.85;margin-left:4px}
+header button{margin-left:auto;background:none;border:0;color:#fff;font-size:16px;cursor:pointer}
+section{padding:12px}
+.hidden{display:none!important}
+h2{font-size:16px;margin:0 0 6px}
+p{margin:6px 0;color:var(--muted);line-height:1.45}
+label{display:block;font-size:12px;font-weight:600;margin:12px 0 4px;color:var(--text)}
+label.row{display:flex;gap:6px;align-items:center;font-weight:400}
+input[type=password],select,textarea{width:100%;font:inherit;padding:7px 8px;border:1px solid #c8c6c4;border-radius:4px;resize:vertical}
+.subject{font-weight:600;margin-bottom:8px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:5px;padding:7px 8px;color:var(--text);text-align:center}
+.grid button{color:var(--claude);font-weight:600}
+.grid button:hover{background:var(--claude-l)}
+button.pri{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.grid button.pri{color:#fff}
+button:disabled{opacity:.5;cursor:default}
+.ask{display:flex;gap:6px;align-items:stretch}
+.ask button{flex:none}
+.btns{display:flex;gap:8px;margin-top:12px}
+.note{font-size:12px;color:var(--muted)}
+#out{border-top:1px solid var(--line);background:var(--claude-l)}
+.outhead{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.outhead b{flex:1;color:var(--claude)}
+.outhead button{padding:3px 8px;font-size:12px}
+#outBody{white-space:pre-wrap;line-height:1.5}
+#busy{display:flex;align-items:center;gap:8px;padding:10px 12px;color:var(--muted)}
+.spin{width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--claude);border-radius:50%;animation:s 0.8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+#err{margin:10px 12px;padding:8px 10px;border-radius:5px;background:#fdf3f4;color:#a4262c;border:1px solid #f1c8cc;font-size:12.5px}

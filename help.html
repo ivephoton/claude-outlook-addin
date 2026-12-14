@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Claude for Outlook — help</title>
+<style>body{font-family:"Segoe UI",Arial,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;color:#1f2a26;line-height:1.55}h1{color:#2f6f5c}code{background:#eef1ef;padding:1px 5px;border-radius:3px}</style></head>
+<body>
+<h1>Claude for Outlook</h1>
+<p>A panel for Outlook (classic on Windows, the new Outlook, Outlook on the web and Mac) that summarises emails, finds action items, answers questions, drafts replies, and writes or polishes your emails with Claude.</p>
+<h2>Install (once per mailbox)</h2>
+<ol>
+<li>Download <a href="manifest.xml">manifest.xml</a>.</li>
+<li>Open <a href="https://aka.ms/olksideload">https://aka.ms/olksideload</a> (signs you in to Outlook on the web and opens <b>Add-ins for Outlook</b>), choose <b>My add-ins</b> → <b>Custom add-ins</b> → <b>Add a custom add-in</b> → <b>Add from file…</b>, and pick <code>manifest.xml</code>.</li>
+<li>Restart Outlook classic. The <b>Claude</b> button appears on the Home ribbon when you read an email, and on the Message ribbon when you write one.</li>
+<li>Click it, paste your Anthropic API key (console.anthropic.com → API keys), and Save.</li>
+</ol>
+<h2>Privacy</h2>
+<p>The panel has no server of its own. When you click a Claude button, the email's text is sent from your Outlook straight to <code>api.anthropic.com</code> using your API key, and nowhere else. Your key is stored in your mailbox's add-in settings (or only on this computer, if you untick “Remember on all my computers”).</p>
+</body></html>

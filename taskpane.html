@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude for Outlook</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<link rel="stylesheet" href="taskpane.css">
+</head>
+<body>
+<header><span class="logo"></span><b>Claude</b><span id="mode" class="mode"></span><button id="gear" title="Settings">⚙</button></header>
+
+<section id="setup" class="hidden">
+  <h2>Connect Claude</h2>
+  <p>Paste your Anthropic API key. Usage is billed to your Anthropic Console account (console.anthropic.com → API keys).</p>
+  <label>API key</label><input id="key" type="password" placeholder="sk-ant-…" autocomplete="off">
+  <label>Model</label>
+  <select id="model"><option value="claude-sonnet-5-5">Claude Sonnet 5.5 — recommended</option><option value="claude-haiku-5-5">Claude Haiku 5.5 — fastest, cheapest</option><option value="claude-opus-5-5">Claude Opus 5.5 — most capable</option></select>
+  <label class="row"><input type="checkbox" id="roam" checked> Remember on all my computers (saved in this mailbox)</label>
+  <div class="btns"><button class="pri" id="saveKey">Save</button><button id="cancelKey">Cancel</button></div>
+  <div id="keySt" class="note"></div>
+</section>
+
+<section id="read" class="hidden">
+  <div class="subject" id="rSubject"></div>
+  <div class="grid">
+    <button data-a="summary">✦ Summarise</button>
+    <button data-a="actions">✦ Action items &amp; dates</button>
+    <button data-a="reply">✦ Draft reply</button>
+    <button data-a="replyall">✦ Draft reply all</button>
+  </div>
+  <label>Ask about this email</label>
+  <div class="ask"><textarea id="q" rows="2" placeholder="e.g. What do they need from me, and by when?"></textarea><button class="pri" id="askBtn">Ask</button></div>
+  <label>Reply instructions (optional)</label>
+  <textarea id="how" rows="2" placeholder="e.g. Accept, propose Tuesday 2pm, attach revised fee later"></textarea>
+</section>
+
+<section id="compose" class="hidden">
+  <label>What should the email say?</label>
+  <textarea id="what" rows="3" placeholder="e.g. Send the revised fee proposal, explain stage 3 change, ask for sign-off by Friday"></textarea>
+  <div class="grid">
+    <button class="pri" data-c="write">✦ Write it</button>
+    <button data-c="polish">✦ Polish my draft</button>
+    <button data-c="shorter">✦ Make shorter</button>
+    <button data-c="formal">✦ More formal</button>
+    <button data-c="friendly">✦ Friendlier</button>
+    <button data-c="subject">✦ Suggest subject</button>
+  </div>
+  <p class="note">✦ Write inserts at your cursor. Polish, shorter and tone change only the text you select, so your signature and any quoted email stay as they are. Ctrl+Z undoes.</p>
+</section>
+
+<section id="out" class="hidden">
+  <div class="outhead"><b id="outTitle">Result</b><button id="copy" title="Copy">Copy</button><button id="closeOut" title="Close">✕</button></div>
+  <div id="outBody"></div>
+</section>
+<div id="busy" class="hidden"><span class="spin"></span><span id="busyText">Claude is thinking…</span></div>
+<div id="err" class="hidden"></div>
+<script src="taskpane.js"></script>
+</body>
+</html>
